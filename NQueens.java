@@ -17,8 +17,9 @@ public class NQueens {
             solutions.add(new ArrayList<>(placement));
             return;
         }
-
+        
         for (int col = 0; col < n; col++) {
+            System.out.println("Row: " + row + ", Col: " + col+", Diag1: "+(row - col)+", Diag2: "+(row + col));
             if (columns.contains(col) || diag1.contains(row - col) || diag2.contains(row + col)) {
                 continue;
             }
@@ -29,7 +30,7 @@ public class NQueens {
             placement.add(col);
 
             backtrack(row + 1, n, placement, columns, diag1, diag2, solutions);
-
+            System.out.println("Removed from Diag1: " + (row - col) + ", Col: " + col+", Diag2: "+(row + col));
             columns.remove(col);
             diag1.remove(row - col);
             diag2.remove(row + col);
